@@ -1,0 +1,414 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Glassmorphism background gradient with pattern */
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(234, 88, 12, 0.2), transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.2), transparent 50%),
+      linear-gradient(135deg, #f5f7fa 0%, #e8edf4 50%, #c3cfe2 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  /* Professional CRM Styles */
+  .crm-card {
+    @apply bg-white border border-border rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .crm-card-hover {
+    @apply hover:border-primary/50 hover:shadow-lg transition-all duration-300;
+  }
+  
+  .crm-heading {
+    @apply text-2xl font-semibold tracking-tight text-foreground;
+  }
+  
+  .crm-subheading {
+    @apply text-lg font-medium text-foreground/90;
+  }
+  
+  .crm-text {
+    @apply text-sm text-muted-foreground leading-relaxed;
+  }
+  
+  .crm-section {
+    @apply bg-white/50 rounded-lg p-6 border border-border/50;
+  }
+  
+  .crm-gradient {
+    @apply bg-gradient-to-br from-primary/10 via-transparent to-accent/10;
+  }
+  
+  .crm-sidebar {
+    @apply bg-white border-r border-border shadow-sm;
+  }
+  
+  .crm-input {
+    @apply rounded-md border-border bg-white focus:ring-2 focus:ring-primary/20;
+  }
+
+  /* Project Management Card Styles - Glassmorphism Theme */
+  .pm-card {
+    /* Glassmorphism effect */
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15) !important;
+    transition: all 0.3s ease-in-out !important;
+  }
+  
+  .pm-card:hover {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+  
+  /* Override for CreateCard orange border */
+  .pm-card[class*="border-orange"] {
+    border-color: rgb(253 186 116) !important; /* orange-300 */
+  }
+  
+  .pm-card[class*="border-orange"]:hover {
+    border-color: rgb(251 146 60) !important; /* orange-400 */
+  }
+  
+  .pm-card-hover {
+    @apply hover:shadow-lg hover:border-gray-300 transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  /* Glassmorphism Navbar */
+  .glass-navbar {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.1) !important;
+  }
+
+  /* Glassmorphism Sidebar */
+  .glass-sidebar {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 4px 0 24px 0 rgba(31, 38, 135, 0.1) !important;
+  }
+  
+  /* Glass morphism card styles */
+  .pm-glass-card {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(229, 231, 235, 0.5) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+    transition: all 0.2s;
+  }
+  
+  .pm-glass-card:hover {
+    border-color: rgba(156, 163, 175, 0.4) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  }
+  
+  .pm-glass-dark {
+    background-color: rgba(17, 24, 39, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(31, 41, 55, 0.5) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+    transition: all 0.2s;
+  }
+  
+  .pm-glass-orange {
+    background-color: rgba(255, 237, 213, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(254, 215, 170, 0.5) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+    transition: all 0.2s;
+  }
+  
+  /* Badge styles */
+  .pm-badge {
+    @apply px-2 py-1 text-xs font-medium rounded-full;
+  }
+  
+  /* Status dot styles */
+  .pm-status-done {
+    @apply bg-green-500;
+  }
+  
+  .pm-status-progress {
+    @apply bg-amber-500;
+  }
+  
+  .pm-status-todo {
+    @apply bg-blue-500;
+  }
+  
+  .pm-status-backlog {
+    @apply bg-gray-400;
+  }
+  
+  /* Status badge styles */
+  .pm-status-badge-done {
+    @apply bg-green-100 text-green-700 border-green-300;
+  }
+  
+  .pm-status-badge-progress {
+    @apply bg-amber-100 text-amber-700 border-amber-300;
+  }
+  
+  .pm-status-badge-todo {
+    @apply bg-blue-100 text-blue-700 border-blue-300;
+  }
+  
+  .pm-status-badge-backlog {
+    @apply bg-gray-100 text-gray-700 border-gray-300;
+  }
+  
+  /* Priority styles */
+  .pm-priority-high {
+    @apply bg-red-500 text-white border-red-600;
+    border-width: 1px;
+  }
+  
+  .pm-priority-medium {
+    @apply bg-yellow-400 text-gray-900 border-yellow-500;
+    border-width: 1px;
+  }
+  
+  .pm-priority-low {
+    @apply bg-gray-400 text-white border-gray-500;
+    border-width: 1px;
+  }
+  
+  /* Role styles */
+  .pm-role-owner {
+    @apply bg-purple-100 text-purple-700 border-purple-300;
+  }
+  
+  .pm-role-admin {
+    @apply bg-blue-100 text-blue-700 border-blue-300;
+  }
+  
+  .pm-role-member {
+    @apply bg-gray-100 text-gray-700 border-gray-300;
+  }
+  
+  /* Project status styles */
+  .pm-project-status-active {
+    @apply bg-green-100 text-green-700 border-green-300;
+  }
+  
+  .pm-project-status-completed {
+    @apply bg-gray-100 text-gray-700 border-gray-300;
+  }
+  
+  .pm-project-status-planning {
+    @apply bg-blue-100 text-blue-700 border-blue-300;
+  }
+  
+  .pm-project-status-dot-active {
+    @apply bg-green-500;
+  }
+  
+  .pm-project-status-dot-completed {
+    @apply bg-gray-400;
+  }
+  
+  .pm-project-status-dot-planning {
+    @apply bg-blue-500;
+  }
+  
+  /* Input styles */
+  .pm-input {
+    @apply w-full px-3 py-2 rounded-lg focus:outline-none transition-all;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.1);
+  }
+  
+  .pm-input:focus {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(234, 88, 12, 0.4);
+    box-shadow: 0 4px 20px 0 rgba(234, 88, 12, 0.15);
+  }
+  
+  /* Button styles */
+  .pm-button-primary {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 hover:scale-[1.02];
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.9), rgba(249, 115, 22, 0.9));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 24px 0 rgba(234, 88, 12, 0.25);
+  }
+  
+  .pm-button-primary:hover {
+    background: linear-gradient(135deg, rgba(234, 88, 12, 1), rgba(249, 115, 22, 1));
+    box-shadow: 0 8px 32px 0 rgba(234, 88, 12, 0.35);
+  }
+  
+  .pm-button-secondary {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 hover:scale-[1.02];
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgb(17, 24, 39);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.1);
+  }
+  
+  .pm-button-secondary:hover {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 24px 0 rgba(31, 38, 135, 0.15);
+  }
+  
+  /* Button icon spacing fix - remove margins from icons inside buttons */
+  button svg,
+  [role="button"] svg,
+  .pm-button-primary svg,
+  .pm-button-secondary svg {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  /* Ensure buttons with icons use flexbox for proper spacing */
+  .pm-button-primary,
+  .pm-button-secondary {
+    @apply inline-flex items-center gap-2;
+  }
+  
+  /* Default icon size in buttons if not specified */
+  button svg:not([class*="h-"]):not([class*="w-"]):not([class*="size-"]) {
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  /* Global link styles */
+  a:not(.pm-button-primary):not(.pm-button-secondary):not([class*="text-"]) {
+    @apply transition-all duration-200;
+  }
+  
+  a:hover:not(.pm-button-primary):not(.pm-button-secondary):not([class*="text-white"]):not([class*="text-gray-900"]) {
+    @apply text-gray-900 opacity-90;
+  }
+  
+  /* Subtle accent for active navigation items */
+  [aria-current="page"],
+  .active {
+    border-color: rgba(156, 163, 175, 0.3) !important;
+  }
+  
+  /* Subtle glow on focus */
+  *:focus-visible {
+    outline-color: rgba(156, 163, 175, 0.4) !important;
+  }
+  
+  /* Checkbox and toggle styles */
+  input[type="checkbox"]:checked {
+    background-color: rgb(234, 88, 12) !important;
+    border-color: rgb(234, 88, 12) !important;
+    accent-color: rgb(234, 88, 12);
+  }
+  
+  input[type="checkbox"]:focus {
+    ring-color: rgb(234, 88, 12) !important;
+    border-color: rgb(234, 88, 12) !important;
+  }
+  
+  /* Toggle switch checked state */
+  .peer-checked\:bg-orange-600:checked ~ div,
+  input[type="checkbox"]:checked ~ div[class*="peer-checked"] {
+    background-color: rgb(234, 88, 12) !important;
+  }
+  
+  /* Progress bar styles - ensure progress indicators use orange */
+  div[style*="width%"][class*="rounded-full"][class*="h-full"]:not([class*="bg-gray-100"]):not([class*="bg-white"]):not([class*="bg-gray-300"]) {
+    background-color: rgb(234, 88, 12) !important;
+  }
+}
+
+
+/* Prevent horizontal overflow globally */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+#__next {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Ensure all containers respect viewport width */
+* {
+  box-sizing: border-box;
+}

@@ -1,0 +1,41 @@
+# Use the official Python image from the Docker Hub
+FROM python:3.13-slim
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# Set the working directory
+WORKDIR /app
+
+# Install system dependencies including OpenGL for Docling PDF parsing
+RUN apt-get update && apt-get install -y \
+    gcc \
+    curl \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependencies
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the project files
+COPY . /app/
+
+# Create media directory
+RUN mkdir -p media
+
+# Copy and set permissions for startup script
+COPY startup.sh /app/
+RUN chmod +x /app/startup.sh
+
+# Expose the port the app runs on
+EXPOSE 8000
+
+# Use startup script
+CMD ["/app/startup.sh"]
